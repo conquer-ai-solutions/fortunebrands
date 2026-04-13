@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBIN Session Runner</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --brand: #3B5BDB;
+    --brand-light: #EDF2FF;
+    --green: #059669;
+    --green-light: #ECFDF5;
+    --red: #DC2626;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --orange: #EA580C;
+    --text-1: #111111;
+    --text-2: #555555;
+    --text-3: #999999;
+    --border: #E5E5E5;
+    --bg: #F4F4F3;
+    --bg-card: #fff;
+    --header-bg: #1E1E2E;
+    --star: #F59E0B;
+}
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: var(--text-1); background: var(--bg); min-height: 100vh; }
+
+/* HEADER */
+header { background: var(--header-bg); color: #fff; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.header-logo { width: 28px; height: 28px; border-radius: 6px; background: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; }
+.header-title { font-size: 15px; font-weight: 700; }
+.header-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+.header-tabs { display: flex; gap: 4px; }
+.tab-btn { padding: 7px 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.tab-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* LAYOUT */
+.page { display: none; padding: 28px; }
+.page.active { display: block; }
+.use-cases-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; }
+.context-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+/* USE CASE CARDS */
+.uc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.uc-header h2 { font-size: 20px; font-weight: 800; }
+.btn-add { background: var(--brand); color: #fff; border: none; padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.btn-add:hover { background: var(--brand-light); color: var(--brand); }
+
+.uc-table-header { display: grid; grid-template-columns: 1fr 110px 90px 90px 36px 36px; gap: 0; padding: 0 16px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+
+.uc-card { background: var(--bg-card); border: 2px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 10px; transition: border-color 0.15s; }
+.uc-card:focus-within { border-color: var(--brand); }
+.uc-card.starred { border-color: var(--star); background: #FFFDF5; }
+.uc-card-row { display: grid; grid-template-columns: 1fr 110px 90px 90px 36px 36px; gap: 8px; align-items: start; }
+.uc-title { font-size: 15px; font-weight: 700; border: none; background: none; width: 100%; color: var(--text-1); outline: none; }
+.uc-title::placeholder { color: var(--text-3); }
+.uc-notes { font-size: 13px; border: none; background: none; width: 100%; color: var(--text-2); outline: none; resize: vertical; min-height: 20px; margin-top: 4px; font-family: inherit; line-height: 1.5; }
+.uc-notes::placeholder { color: var(--text-3); }
+
+.area-input { font-size: 12px; border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; width: 100%; background: #fff; color: var(--text-2); outline: none; }
+.area-input:focus { border-color: var(--brand); }
+
+/* SCORE BUTTONS */
+.score-group { display: flex; gap: 2px; }
+.score-btn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 4px; background: #fff; font-size: 12px; font-weight: 700; color: var(--text-3); cursor: pointer; transition: all 0.1s; display: flex; align-items: center; justify-content: center; }
+.score-btn:hover { background: var(--bg); }
+.score-btn.active-1 { background: #DCFCE7; color: var(--green); border-color: var(--green); }
+.score-btn.active-2 { background: #FEF9C3; color: var(--amber); border-color: var(--amber); }
+.score-btn.active-3 { background: #FEE2E2; color: var(--red); border-color: var(--red); }
+.score-label { font-size: 10px; color: var(--text-3); text-align: center; margin-top: 2px; }
+
+.star-btn { background: none; border: none; font-size: 20px; cursor: pointer; opacity: 0.25; transition: opacity 0.15s; line-height: 1; }
+.star-btn:hover { opacity: 0.6; }
+.star-btn.active { opacity: 1; }
+
+.del-btn { background: none; border: none; font-size: 16px; cursor: pointer; color: var(--text-3); transition: color 0.15s; }
+.del-btn:hover { color: var(--red); }
+
+/* SIDEBAR */
+.sidebar-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 12px; }
+.sidebar-card h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+.sidebar-card.prompts { background: var(--amber-light); border-color: #FDE68A; }
+.sidebar-card.prompts h3 { color: var(--amber); }
+.top-scored-empty { font-size: 13px; color: var(--text-3); font-style: italic; }
+.top-scored-list { list-style: none; }
+.top-scored-list li { font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.top-scored-list li:last-child { border-bottom: none; }
+.top-score-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: 'Courier New', monospace; }
+.top-score-high { background: #DCFCE7; color: var(--green); }
+.top-score-mid { background: #FEF9C3; color: var(--amber); }
+.top-score-low { background: #FEE2E2; color: var(--red); }
+
+.call-notes { width: 100%; min-height: 120px; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 13px; font-family: inherit; color: var(--text-1); outline: none; resize: vertical; background: #fff; }
+.call-notes:focus { border-color: var(--brand); }
+
+.prompt-item { font-size: 13px; color: var(--text-2); padding: 6px 0 6px 12px; border-left: 3px solid var(--amber); margin-bottom: 6px; line-height: 1.5; }
+
+/* NEXT STEPS */
+.next-steps { margin-top: 32px; }
+.next-steps h2 { font-size: 20px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+.step-row { display: grid; grid-template-columns: 32px 1fr 140px 140px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--text-2); display: flex; align-items: center; justify-content: center; }
+.step-input { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 13px; font-family: inherit; color: var(--text-1); outline: none; background: #fff; }
+.step-input:focus { border-color: var(--brand); }
+
+/* CONTEXT PAGE */
+.ctx-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 16px; }
+.ctx-card h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+.ctx-card h3.orange { color: var(--orange); }
+.ctx-card h3.green { color: var(--green); }
+.ctx-card h3.amber { color: var(--amber); }
+.ctx-card h3.brand { color: var(--brand); }
+.ctx-account-name { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.ctx-contact { font-size: 14px; margin-bottom: 4px; }
+.ctx-contact strong { font-weight: 600; }
+.ctx-also { font-size: 12px; color: var(--text-3); margin-bottom: 14px; }
+.ctx-desc { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.ctx-goal { border-left: 3px solid var(--brand); padding: 14px 18px; background: var(--brand-light); border-radius: 0 6px 6px 0; margin-top: 16px; }
+.ctx-goal h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+.ctx-goal p { font-size: 14px; color: var(--text-1); }
+
+.strength-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: 14px; color: var(--text-1); }
+.strength-check { color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+.listen-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: 14px; color: var(--text-2); }
+.listen-arrow { color: var(--brand); font-weight: 700; flex-shrink: 0; }
+
+.ctx-prompts { background: var(--amber-light); border-color: #FDE68A; }
+
+/* SHORTLIST PAGE */
+.shortlist-empty { text-align: center; padding: 60px 20px; color: var(--text-3); }
+.shortlist-empty h3 { font-size: 18px; margin-bottom: 8px; color: var(--text-2); }
+.shortlist-card { background: var(--bg-card); border: 2px solid var(--star); border-radius: 8px; padding: 20px 24px; margin-bottom: 12px; }
+.shortlist-rank { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); font-family: 'Courier New', monospace; margin-bottom: 6px; }
+.shortlist-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.shortlist-area { font-size: 12px; color: var(--text-3); margin-bottom: 8px; }
+.shortlist-notes { font-size: 14px; color: var(--text-2); line-height: 1.6; margin-bottom: 12px; }
+.shortlist-scores { display: flex; gap: 16px; }
+.shortlist-score { font-size: 12px; font-weight: 600; }
+.shortlist-score span { font-weight: 700; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .use-cases-layout { grid-template-columns: 1fr; }
+    .context-layout { grid-template-columns: 1fr; }
+    .uc-card-row { grid-template-columns: 1fr; gap: 12px; }
+    .uc-table-header { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <div class="header-logo">C</div>
+        <div>
+            <div class="header-title">Fortune Brands (FBIN) &times; Conquer AI</div>
+            <div class="header-sub">Use-case Identifier &middot; Mon 13 Apr 2026 &middot; 3:00pm &middot; Chris Tambos (Enterprise Data &amp; AI)</div>
+        </div>
+    </div>
+    <div class="header-tabs">
+        <button class="tab-btn active" onclick="showTab('usecases')">Use Cases</button>
+        <button class="tab-btn" onclick="showTab('context')">Context</button>
+        <button class="tab-btn" onclick="showTab('shortlist')">Shortlist</button>
+    </div>
+</header>
+
+<!-- ==================== USE CASES TAB ==================== -->
+<div class="page active" id="page-usecases">
+    <div class="use-cases-layout">
+        <div>
+            <div class="uc-header">
+                <h2>Use Cases</h2>
+                <button class="btn-add" onclick="addUseCase()">+ Add use case</button>
+            </div>
+
+            <div class="uc-table-header">
+                <div>USE CASE</div>
+                <div>AREA</div>
+                <div>IMPACT</div>
+                <div>FEASIBILITY</div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <div id="uc-list">
+                <!-- Use case cards render here -->
+            </div>
+
+            <div class="next-steps">
+                <h2>Agreed Next Steps <button class="btn-add" onclick="addStep()">+ Step</button></h2>
+                <div id="steps-list">
+                    <!-- Steps render here -->
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="sidebar-card">
+                <h3>Top Scored</h3>
+                <div id="top-scored">
+                    <div class="top-scored-empty">Score use cases to see ranking</div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Call Notes</h3>
+                <textarea class="call-notes" id="call-notes" placeholder="Free-form notes..."></textarea>
+            </div>
+
+            <div class="sidebar-card prompts">
+                <h3>Prompts</h3>
+                <div class="prompt-item">What does your internal data science team own today?</div>
+                <div class="prompt-item">Is there a budget or initiative already attached to this?</div>
+                <div class="prompt-item">Who else needs to be in the room for the next session?</div>
+                <div class="prompt-item">What would 'good' look like in 90 days?</div>
+                <div class="prompt-item">Any Oracle or ERP migrations in flight?</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CONTEXT TAB ==================== -->
+<div class="page" id="page-context">
+    <div class="context-layout">
+        <div>
+            <div class="ctx-card">
+                <h3 class="orange">Account</h3>
+                <div class="ctx-account-name">Fortune Brands Innovations (FBIN)</div>
+                <div class="ctx-contact">&#9742; <strong>Chris Tambos</strong> &mdash; Enterprise Data &amp; AI Executive</div>
+                <div class="ctx-also">Also engaged: John Lee (Chief Digital &amp; Innovation Officer) &middot; Sanjeev Addala (Digital &amp; AI Transformation Exec)</div>
+                <div class="ctx-desc">Major US home products manufacturer &mdash; Moen, Master Lock, Therma-Tru doors, House of Rohl. ~$4.6B revenue. Actively investing in AI/digital transformation. MasterBrand Cabinets spun off in 2022 &mdash; Chris has visibility across both.</div>
+                <div class="ctx-goal">
+                    <h4>Session Goal</h4>
+                    <p>Use-case identifier &mdash; Chris has a list from across the org. Help him prioritise and agree 1&ndash;2 to go deep on. Leave with a named next step, owner, and date.</p>
+                </div>
+            </div>
+
+            <div class="ctx-card ctx-prompts">
+                <h3 class="amber">Prompts to Use</h3>
+                <div class="prompt-item">What does your internal data science team own today?</div>
+                <div class="prompt-item">Is there a budget or initiative already attached to this?</div>
+                <div class="prompt-item">Who else needs to be in the room for the next session?</div>
+                <div class="prompt-item">What would 'good' look like in 90 days?</div>
+                <div class="prompt-item">Any Oracle or ERP migrations in flight?</div>
+            </div>
+
+            <div class="ctx-card" style="border-left: 3px solid var(--red);">
+                <h3 style="color: var(--red);">MasterBrand &mdash; Handle With Care</h3>
+                <div class="ctx-desc">
+                    <strong>Don't raise proactively.</strong> If Chris brings it up:<br><br>
+                    &bull; CISO blocker (two mock-data exposure incidents) &mdash; "Those were non-production incidents. Our model builds in your environment, no data leaves your infrastructure."<br><br>
+                    &bull; Responsiveness complaints &mdash; acknowledge, don't defend. Frame FBIN engagement as senior-level and separately resourced.<br><br>
+                    &bull; "Why not do it ourselves?" &mdash; "We bring speed, proven patterns across industries, and capacity to run multiple use cases simultaneously."
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="ctx-card">
+                <h3 class="green">Conquer Strengths to Lead With</h3>
+                <div class="strength-item"><span class="strength-check">&#10003;</span> End-to-end agentic AI &mdash; we design, build and deploy</div>
+                <div class="strength-item"><span class="strength-check">&#10003;</span> At-risk delivery model &mdash; they pay on results</div>
+                <div class="strength-item"><span class="strength-check">&#10003;</span> Finance, supply chain, operations pedigree</div>
+                <div class="strength-item"><span class="strength-check">&#10003;</span> Fast time-to-value: 10&ndash;12 week pilots</div>
+                <div class="strength-item"><span class="strength-check">&#10003;</span> IP stays with the client, built in their environment</div>
+            </div>
+
+            <div class="ctx-card">
+                <h3 class="brand">Listen For</h3>
+                <div class="listen-item"><span class="listen-arrow">&rarr;</span> Who else needs to be in the room for a next session?</div>
+                <div class="listen-item"><span class="listen-arrow">&rarr;</span> Is there budget / initiative already attached to any use case?</div>
+                <div class="listen-item"><span class="listen-arrow">&rarr;</span> Where is the internal data science team today &mdash; threat or ally?</div>
+                <div class="listen-item"><span class="listen-arrow">&rarr;</span> Oracle / ERP landscape &mdash; any migrations in flight?</div>
+                <div class="listen-item"><span class="listen-arrow">&rarr;</span> Microsoft Copilot ecosystem preference (common in US enterprise)?</div>
+            </div>
+
+            <div class="ctx-card">
+                <h3 class="orange">Value Areas (Deliver in First 5 Min)</h3>
+                <div class="ctx-desc">
+                    <strong>1. Document &amp; Data Extraction &rarr; Intelligence</strong><br>
+                    Proof: Industrial manufacturer &mdash; failure-mode extraction from engineering docs.<br><br>
+                    <strong>2. Operations &amp; Workflow Automation</strong><br>
+                    Proof: Major media company &mdash; live editorial automation across two brands. Active delivery.<br><br>
+                    <strong>3. Supply Chain &amp; Demand Forecasting</strong><br>
+                    Proof: Global produce company &mdash; IoT + D365 demand planning platform.<br><br>
+                    <strong>4. Enterprise AI Enablement</strong><br>
+                    Proof: Investment firm (CEO-level) + life sciences consultancy (Anthropic stack).
+                </div>
+            </div>
+
+            <div class="ctx-card">
+                <h3 class="green">Next-Step Options (For the Close)</h3>
+                <div class="ctx-desc">
+                    <strong>A. Discovery Workshop</strong> &mdash; 2&ndash;3 hours, business owners in the room, map the process.<br><br>
+                    <strong>B. Technical Deep-Dive</strong> &mdash; data/engineering team, assess architecture fit.<br><br>
+                    <strong>C. Scoped Pilot Proposal</strong> &mdash; we come back in 1 week with a written pilot scope.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== SHORTLIST TAB ==================== -->
+<div class="page" id="page-shortlist">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">Shortlisted Use Cases</h2>
+        <div id="shortlist-content">
+            <div class="shortlist-empty">
+                <h3>No use cases shortlisted yet</h3>
+                <p>Star use cases on the Use Cases tab and they'll appear here, ranked by score.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================== STATE ====================
+let useCases = [
+    { id: 1, title: '', notes: '', area: '', impact: 0, feasibility: 0, starred: false },
+    { id: 2, title: '', notes: '', area: '', impact: 0, feasibility: 0, starred: false },
+    { id: 3, title: '', notes: '', area: '', impact: 0, feasibility: 0, starred: false }
+];
+let steps = [
+    { id: 1, action: '', owner: '', due: '' },
+    { id: 2, action: '', owner: '', due: '' },
+    { id: 3, action: '', owner: '', due: '' }
+];
+let nextId = 4;
+let nextStepId = 4;
+
+// ==================== TABS ====================
+function showTab(tab) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + tab).classList.add('active');
+    event.target.classList.add('active');
+    if (tab === 'shortlist') renderShortlist();
+}
+
+// ==================== USE CASES ====================
+function addUseCase() {
+    useCases.push({ id: nextId++, title: '', notes: '', area: '', impact: 0, feasibility: 0, starred: false });
+    renderUseCases();
+}
+
+function removeUseCase(id) {
+    useCases = useCases.filter(u => u.id !== id);
+    renderUseCases();
+    updateTopScored();
+}
+
+function setScore(id, field, value) {
+    const uc = useCases.find(u => u.id === id);
+    if (uc) {
+        uc[field] = uc[field] === value ? 0 : value;
+        renderUseCases();
+        updateTopScored();
+    }
+}
+
+function toggleStar(id) {
+    const uc = useCases.find(u => u.id === id);
+    if (uc) {
+        uc.starred = !uc.starred;
+        renderUseCases();
+        updateTopScored();
+    }
+}
+
+function updateField(id, field, value) {
+    const uc = useCases.find(u => u.id === id);
+    if (uc) uc[field] = value;
+    if (field === 'title') updateTopScored();
+}
+
+function renderUseCases() {
+    const list = document.getElementById('uc-list');
+    list.innerHTML = useCases.map(uc => {
+        const starClass = uc.starred ? 'active' : '';
+        const cardClass = uc.starred ? 'starred' : '';
+        return `
+        <div class="uc-card ${cardClass}">
+            <div class="uc-card-row">
+                <div>
+                    <input class="uc-title" type="text" placeholder="Use case title..." value="${esc(uc.title)}" oninput="updateField(${uc.id},'title',this.value)">
+                    <textarea class="uc-notes" placeholder="Notes..." oninput="updateField(${uc.id},'notes',this.value)">${esc(uc.notes)}</textarea>
+                </div>
+                <div>
+                    <input class="area-input" type="text" placeholder="e.g. Finance" value="${esc(uc.area)}" oninput="updateField(${uc.id},'area',this.value)">
+                </div>
+                <div>
+                    <div class="score-group">
+                        ${[1,2,3].map(v => `<button class="score-btn ${uc.impact === v ? 'active-'+v : ''}" onclick="setScore(${uc.id},'impact',${v})">${v}</button>`).join('')}
+                    </div>
+                    <div class="score-label">${uc.impact === 0 ? '&mdash;' : uc.impact === 1 ? 'Low' : uc.impact === 2 ? 'Med' : 'High'}</div>
+                </div>
+                <div>
+                    <div class="score-group">
+                        ${[1,2,3].map(v => `<button class="score-btn ${uc.feasibility === v ? 'active-'+v : ''}" onclick="setScore(${uc.id},'feasibility',${v})">${v}</button>`).join('')}
+                    </div>
+                    <div class="score-label">${uc.feasibility === 0 ? '&mdash;' : uc.feasibility === 1 ? 'Low' : uc.feasibility === 2 ? 'Med' : 'High'}</div>
+                </div>
+                <div><button class="star-btn ${starClass}" onclick="toggleStar(${uc.id})">&#9733;</button></div>
+                <div><button class="del-btn" onclick="removeUseCase(${uc.id})">&times;</button></div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function updateTopScored() {
+    const scored = useCases
+        .filter(u => u.impact > 0 || u.feasibility > 0)
+        .map(u => ({ ...u, total: u.impact + u.feasibility }))
+        .sort((a, b) => b.total - a.total || (b.starred ? 1 : 0) - (a.starred ? 1 : 0));
+
+    const container = document.getElementById('top-scored');
+    if (scored.length === 0) {
+        container.innerHTML = '<div class="top-scored-empty">Score use cases to see ranking</div>';
+        return;
+    }
+    container.innerHTML = '<ul class="top-scored-list">' + scored.map(u => {
+        const name = u.title || 'Untitled';
+        const cls = u.total >= 5 ? 'top-score-high' : u.total >= 3 ? 'top-score-mid' : 'top-score-low';
+        const star = u.starred ? ' &#9733;' : '';
+        return `<li><span>${esc(name)}${star}</span><span class="top-score-badge ${cls}">${u.total}/6</span></li>`;
+    }).join('') + '</ul>';
+}
+
+// ==================== STEPS ====================
+function addStep() {
+    steps.push({ id: nextStepId++, action: '', owner: '', due: '' });
+    renderSteps();
+}
+
+function removeStep(id) {
+    steps = steps.filter(s => s.id !== id);
+    renderSteps();
+}
+
+function updateStep(id, field, value) {
+    const s = steps.find(s => s.id === id);
+    if (s) s[field] = value;
+}
+
+function renderSteps() {
+    const list = document.getElementById('steps-list');
+    list.innerHTML = steps.map((s, i) => `
+        <div class="step-row">
+            <div class="step-num">${i + 1}</div>
+            <input class="step-input" type="text" placeholder="Action..." value="${esc(s.action)}" oninput="updateStep(${s.id},'action',this.value)">
+            <input class="step-input" type="text" placeholder="Owner" value="${esc(s.owner)}" oninput="updateStep(${s.id},'owner',this.value)">
+            <input class="step-input" type="text" placeholder="Due date" value="${esc(s.due)}" oninput="updateStep(${s.id},'due',this.value)">
+            <button class="del-btn" onclick="removeStep(${s.id})">&times;</button>
+        </div>
+    `).join('');
+}
+
+// ==================== SHORTLIST ====================
+function renderShortlist() {
+    const starred = useCases
+        .filter(u => u.starred)
+        .map(u => ({ ...u, total: u.impact + u.feasibility }))
+        .sort((a, b) => b.total - a.total);
+
+    const container = document.getElementById('shortlist-content');
+    if (starred.length === 0) {
+        container.innerHTML = `<div class="shortlist-empty"><h3>No use cases shortlisted yet</h3><p>Star use cases on the Use Cases tab and they'll appear here, ranked by score.</p></div>`;
+        return;
+    }
+
+    container.innerHTML = starred.map((u, i) => {
+        const impactLabel = u.impact === 0 ? 'Not scored' : u.impact === 1 ? 'Low' : u.impact === 2 ? 'Medium' : 'High';
+        const feasLabel = u.feasibility === 0 ? 'Not scored' : u.feasibility === 1 ? 'Low' : u.feasibility === 2 ? 'Medium' : 'High';
+        return `
+        <div class="shortlist-card">
+            <div class="shortlist-rank">#${i + 1} &middot; Score ${u.total}/6</div>
+            <div class="shortlist-title">${esc(u.title) || 'Untitled'}</div>
+            <div class="shortlist-area">${esc(u.area) || 'No area tagged'}</div>
+            <div class="shortlist-notes">${esc(u.notes) || 'No notes captured'}</div>
+            <div class="shortlist-scores">
+                <div class="shortlist-score">Impact: <span>${impactLabel}</span></div>
+                <div class="shortlist-score">Feasibility: <span>${feasLabel}</span></div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ==================== UTILS ====================
+function esc(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// ==================== INIT ====================
+renderUseCases();
+renderSteps();
+</script>
+
+</body>
+</html>
