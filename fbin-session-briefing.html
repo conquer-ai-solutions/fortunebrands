@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortune Brands Innovations — Use-Case Identifier Session Briefing</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --brand: #1B5E8C;
+    --brand-dk: #134A6F;
+    --green: #059669;
+    --red: #DC2626;
+    --amber: #D97706;
+    --purple: #7C3AED;
+    --teal: #0D9488;
+    --text-1: #111111;
+    --text-2: #555555;
+    --text-3: #999999;
+    --border: #E5E5E5;
+    --bg-alt: #F7F7F6;
+    --nav-h: 48px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.7; color: var(--text-1); background: #fff; }
+nav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--border); height: var(--nav-h); display: flex; align-items: center; padding: 0 32px; gap: 0; }
+.nav-logo { display: flex; align-items: center; gap: 7px; margin-right: 28px; flex-shrink: 0; text-decoration: none; }
+.nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.nav-logo-text { font-size: 13px; font-weight: 700; color: var(--text-1); letter-spacing: -0.01em; }
+.nav-divider { width: 1px; height: 20px; background: var(--border); margin: 0 20px; flex-shrink: 0; }
+.nav-links { display: flex; align-items: center; gap: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link { font-size: 13px; font-weight: 500; color: var(--text-2); text-decoration: none; padding: 0 14px; height: var(--nav-h); display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.1s, border-color 0.1s; }
+.nav-link:hover { color: var(--text-1); }
+.nav-link.active { color: var(--text-1); border-bottom-color: var(--brand); font-weight: 600; }
+.nav-internal { margin-left: auto; flex-shrink: 0; background: var(--text-1); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 3px; }
+.content-wrap { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 72px 0 80px; border-bottom: 1px solid var(--border); }
+.section.alt { background: var(--bg-alt); }
+.section.dark { background: var(--text-1); color: #fff; }
+.section.dark * { border-color: rgba(255,255,255,0.1); }
+.section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; font-family: 'Courier New', monospace; }
+.section.dark .section-eyebrow { color: #6EE7B7; }
+.section-headline { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-1); margin-bottom: 12px; }
+.section.dark .section-headline { color: #fff; }
+.section-sub { font-size: 16px; color: var(--text-2); margin-bottom: 40px; max-width: 640px; }
+.section.dark .section-sub { color: rgba(255,255,255,0.55); }
+.hero { padding: 56px 0 64px; border-bottom: 1px solid var(--border); }
+.hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); font-family: 'Courier New', monospace; margin-bottom: 20px; }
+.hero-headline { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: var(--text-1); margin-bottom: 14px; }
+.hero-sub { font-size: 18px; color: var(--text-2); max-width: 620px; }
+.hero-meta { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+.hero-meta-item { font-size: 13px; color: var(--text-3); }
+.hero-meta-item strong { color: var(--text-1); font-weight: 600; }
+.info-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; margin-bottom: 12px; background: #fff; }
+.info-card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-family: 'Courier New', monospace; margin-bottom: 12px; }
+.info-card-label.red { color: var(--red); }
+.info-card-label.amber { color: var(--amber); }
+.info-card-label.brand { color: var(--brand); }
+.info-card-label.green { color: var(--green); }
+.info-card p { font-size: 15px; color: var(--text-1); margin-bottom: 10px; }
+.info-card p:last-child { margin-bottom: 0; }
+.info-card p em { font-style: italic; color: var(--green); }
+.hook-block { border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 8px; font-size: 14px; line-height: 1.65; background: #fff; }
+.hook-block .hook-label { font-weight: 800; color: var(--text-1); display: block; margin-bottom: 5px; }
+.hook-block.warn { border-left: 3px solid var(--amber); }
+.hook-block.warn .hook-label { color: var(--amber); }
+.hook-block.danger { border-left: 3px solid var(--red); }
+.hook-block.danger .hook-label { color: var(--red); }
+.hook-block.good { border-left: 3px solid var(--green); }
+.hook-block.good .hook-label { color: var(--green); }
+.hook-block.info { border-left: 3px solid var(--brand); }
+.hook-block.info .hook-label { color: var(--brand); }
+.accordion { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+.accordion-trigger { display: flex; align-items: center; gap: 12px; padding: 14px 20px; cursor: pointer; background: #fff; border: none; width: 100%; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-1); transition: background 0.1s; }
+.accordion-trigger:hover { background: var(--bg-alt); }
+.accordion-arrow { font-size: 10px; color: var(--text-3); transition: transform 0.15s; flex-shrink: 0; margin-left: auto; }
+.accordion-arrow.open { transform: rotate(90deg); }
+.acc-type { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; flex-shrink: 0; font-family: 'Courier New', monospace; }
+.acc-type.ask { background: #ECFDF5; color: var(--green); }
+.acc-type.show { background: #EFF6FF; color: var(--brand); }
+.acc-type.deep { background: #F5F3FF; color: var(--purple); }
+.acc-type.critical { background: #FEF2F2; color: var(--red); }
+.acc-type.warn { background: #FFFBEB; color: var(--amber); }
+.accordion-body { padding: 20px 24px; border-top: 1px solid var(--border); background: #fff; display: none; font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.accordion-body.open { display: block; }
+.accordion-body p { margin-bottom: 10px; }
+.accordion-body p:last-child { margin-bottom: 0; }
+.accordion-body strong { color: var(--text-1); font-weight: 600; }
+.accordion-body ul { margin: 8px 0 10px 18px; }
+.accordion-body li { margin-bottom: 6px; }
+.people-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 700px) { .people-grid { grid-template-columns: repeat(3, 1fr); } }
+.person-card { border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; background: #fff; }
+.person-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--text-1); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.person-avatar.brand { background: var(--brand); }
+.person-name { font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 2px; }
+.person-role { font-size: 11px; color: var(--teal); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.person-role.amber { color: var(--amber); }
+.person-role.brand { color: var(--brand); }
+.person-body { font-size: 12px; color: var(--text-2); line-height: 1.6; }
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.stat-cell { padding: 20px 18px; border-right: 1px solid var(--border); text-align: center; }
+.stat-cell:last-child { border-right: none; }
+.stat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-1); font-family: 'Courier New', monospace; margin-bottom: 4px; }
+.stat-num.green { color: var(--green); }
+.stat-num.amber { color: var(--amber); }
+.stat-num.brand { color: var(--brand); }
+.stat-lbl { font-size: 11px; color: var(--text-2); font-weight: 500; }
+.opp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.opp-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; background: #fff; }
+.opp-card-num { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); font-family: 'Courier New', monospace; margin-bottom: 8px; }
+.opp-card-title { font-size: 16px; font-weight: 700; color: var(--text-1); margin-bottom: 8px; }
+.opp-card-body { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.opp-card-body strong { color: var(--text-1); }
+.opp-card.primary { border-color: var(--brand); border-width: 2px; }
+blockquote { border-left: 3px solid var(--brand); padding: 12px 20px; margin: 16px 0; background: #FAFAFA; font-size: 14px; color: var(--text-2); font-style: italic; border-radius: 0 6px 6px 0; }
+blockquote cite { display: block; margin-top: 8px; font-size: 12px; color: var(--text-3); font-style: normal; font-weight: 600; }
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: 20px; padding-bottom: 28px; position: relative; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 28px; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); border: 2px solid #fff; outline: 1px solid var(--brand); flex-shrink: 0; margin-top: 5px; }
+.tl-dot.green { background: var(--green); outline-color: var(--green); }
+.tl-dot.amber { background: var(--amber); outline-color: var(--amber); }
+.tl-dot.red { background: var(--red); outline-color: var(--red); }
+.tl-line { width: 1px; flex: 1; background: var(--border); margin-top: 4px; }
+.tl-item:last-child .tl-line { display: none; }
+.tl-date { font-size: 11px; color: var(--text-3); font-family: 'Courier New', monospace; font-weight: 600; white-space: nowrap; padding-top: 3px; min-width: 80px; flex-shrink: 0; }
+.tl-content { flex: 1; padding-top: 2px; }
+.tl-title { font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+.tl-body { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.staircase { width: 100%; border-collapse: collapse; font-size: 14px; }
+.staircase th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); border-bottom: 1px solid var(--border); }
+.staircase td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.staircase tr:last-child td { border-bottom: none; }
+.staircase tr:hover td { background: var(--bg-alt); }
+.phase-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; }
+.phase-badge.p1 { background: #EEF2FF; color: var(--purple); }
+.phase-badge.p2 { background: #ECFDF5; color: var(--green); }
+.phase-badge.disc { background: #EFF6FF; color: var(--brand); }
+.lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.lens-card { border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; background: #fff; text-align: center; }
+.lens-card-icon { font-size: 28px; margin-bottom: 8px; }
+.lens-card-title { font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 6px; }
+.lens-card-q { font-size: 13px; color: var(--text-2); line-height: 1.5; font-style: italic; }
+footer { padding: 40px; text-align: center; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-3); }
+footer strong { color: var(--text-2); }
+</style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-logo" href="#">
+        <div class="nav-logo-dot"></div>
+        <span class="nav-logo-text">Conquer AI</span>
+    </a>
+    <div class="nav-divider"></div>
+    <div class="nav-links">
+        <a class="nav-link active" href="#account">Account</a>
+        <a class="nav-link" href="#room">The Room</a>
+        <a class="nav-link" href="#value-areas">Value Areas</a>
+        <a class="nav-link" href="#playbook">Session Playbook</a>
+        <a class="nav-link" href="#masterbrand">MasterBrand Intel</a>
+        <a class="nav-link" href="#watchouts">Watch-Outs</a>
+        <a class="nav-link" href="#history">History</a>
+    </div>
+    <div class="nav-internal">Internal &middot; Confidential</div>
+</nav>
+
+<!-- HERO -->
+<div class="section" id="top">
+    <div class="content-wrap">
+        <div class="hero">
+            <div class="hero-eyebrow">Use-Case Identifier Session &middot; Mon 13 April 2026 &middot; 3:00 pm UK / 10:00 am ET</div>
+            <h1 class="hero-headline">Fortune Brands Innovations</h1>
+            <p class="hero-sub">Chris has a list of use cases from across the organisation. We never sent the value-areas blurb he asked for. It gets delivered verbally in the first five minutes &mdash; or we lose the framing for the whole session.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><strong>Format</strong> Video call &middot; 45 mins</div>
+                <div class="hero-meta-item"><strong>Conquer</strong> Bolaji, Luke (co-leading)</div>
+                <div class="hero-meta-item"><strong>FBIN</strong> Chris Tambos (confirmed) &middot; Sanjeev &amp; John (possible)</div>
+                <div class="hero-meta-item"><strong>Introducer</strong> Jeffery Perry (Lead Mandates)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ACCOUNT OVERVIEW -->
+<div class="section" id="account">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Account Overview</div>
+        <h2 class="section-headline">Who is Fortune Brands?</h2>
+        <p class="section-sub">US home &amp; security products conglomerate. Four major brands, each with distinct manufacturing, supply chain, and go-to-market operations. MasterBrand Cabinets was spun off in late 2022 &mdash; Chris Tambos has visibility across both.</p>
+
+        <div class="stat-strip">
+            <div class="stat-cell">
+                <div class="stat-num brand">NYSE</div>
+                <div class="stat-lbl">FBIN</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-num green">$4.6B</div>
+                <div class="stat-lbl">Revenue (FY2025)</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-num amber">4</div>
+                <div class="stat-lbl">Major Brands</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-num">~25K</div>
+                <div class="stat-lbl">Employees</div>
+            </div>
+        </div>
+
+        <div class="opp-grid" style="margin-top: 28px;">
+            <div class="opp-card">
+                <div class="opp-card-num">Brand</div>
+                <div class="opp-card-title">Moen</div>
+                <div class="opp-card-body">Plumbing fixtures &amp; fittings. Market leader. High-volume manufacturing, complex demand planning across residential &amp; commercial channels. Smart home products (Flo by Moen).</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-card-num">Brand</div>
+                <div class="opp-card-title">Master Lock</div>
+                <div class="opp-card-body">Security products. Seasonal demand patterns, global distribution. Consumer &amp; commercial product lines with distinct supply chains.</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-card-num">Brand</div>
+                <div class="opp-card-title">Therma-Tru</div>
+                <div class="opp-card-body">Entry door systems. Tied to construction cycles and housing starts. Dealer network, custom configurations, long lead times.</div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-card-num">Brand</div>
+                <div class="opp-card-title">House of Rohl</div>
+                <div class="opp-card-body">Luxury plumbing. Premium segment with distinct brand positioning (Rohl, Perrin &amp; Rowe, Riobel, Victoria + Albert, Shaws). High-touch channel.</div>
+            </div>
+        </div>
+
+        <div class="info-card" style="margin-top: 16px;">
+            <div class="info-card-label amber">Key context</div>
+            <p>FBIN operates as a multi-brand conglomerate &mdash; each brand has its own manufacturing footprint, supply chain, and technology stack, but shares corporate data &amp; AI leadership under Chris Tambos and Sanjeev Addala. The opportunity here is cross-brand: any AI pattern that works for one brand can likely be replicated across the portfolio.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-label">The MasterBrand connection</div>
+            <p>MasterBrand Cabinets (NYSE: MBC) was spun off from Fortune Brands in late 2022. <strong>Chris Tambos appears to have visibility across both FBIN and MasterBrand.</strong> Conquer AI has an active engagement with MasterBrand (AP Vendor Reconciliation) &mdash; Chris is referenced directly in that engagement. This means he is not coming in cold on Conquer AI. See the <a href="#masterbrand" style="color: var(--brand); font-weight: 600;">MasterBrand Intel</a> section for critical context.</p>
+        </div>
+    </div>
+</div>
+
+<!-- THE ROOM -->
+<div class="section alt" id="room">
+    <div class="content-wrap">
+        <div class="section-eyebrow">The Room</div>
+        <h2 class="section-headline">Who we're talking to</h2>
+        <p class="section-sub">Chris is confirmed and running it. Sanjeev and John may join &mdash; if they do, shift up to transformation-level framing immediately.</p>
+
+        <div class="people-grid" style="margin-bottom: 28px;">
+            <div class="person-card">
+                <div class="person-avatar brand">CT</div>
+                <div class="person-name">Chris Tambos</div>
+                <div class="person-role brand">Enterprise Data &amp; AI Executive</div>
+                <div class="person-body">Primary contact. Running this session. Has collected use cases from across FBIN. Goes quiet for weeks between touchpoints &mdash; the NDA took 6 weeks and multiple chases. Has visibility into MasterBrand. Momentum must be converted today.</div>
+            </div>
+            <div class="person-card">
+                <div class="person-avatar">SA</div>
+                <div class="person-name">Sanjeev Addala</div>
+                <div class="person-role amber">CIO-Level &middot; May Attend</div>
+                <div class="person-body">Digital, Technology, Software &amp; AI Transformation Executive. Was on the Feb intro call. If he joins, the conversation shifts to enterprise-wide transformation, not individual use cases. Be ready to zoom out.</div>
+            </div>
+            <div class="person-card">
+                <div class="person-avatar">JL</div>
+                <div class="person-name">John Lee</div>
+                <div class="person-role amber">EVP, CDIO &middot; May Attend</div>
+                <div class="person-body">Most senior exec engaged. Responded positively to initial outreach. If he appears, this becomes a strategic conversation about digital &amp; innovation across the portfolio. Frame everything in business outcomes, not technical mechanics.</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-label brand">Conquer on the call</div>
+            <p><strong>Bolaji</strong> &mdash; co-leading. AI solutions. Owns the value-areas blurb and the close.<br>
+            <strong>Luke</strong> &mdash; co-leading. AI solutions. Handles technical depth, prioritisation framework, and MasterBrand questions if they surface.<br>
+            <strong>James Mayo</strong> &mdash; operations / account management. Background support.</p>
+        </div>
+    </div>
+</div>
+
+<!-- VALUE AREAS -->
+<div class="section" id="value-areas">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Value Areas Blurb</div>
+        <h2 class="section-headline">Where we deliver most value</h2>
+        <p class="section-sub">This is what Chris asked for on April 7 and never received. Deliver it in the first five minutes. Four domains, one proof point each, then hand the floor to Chris.</p>
+
+        <div class="opp-grid">
+            <div class="opp-card primary" style="grid-column: 1 / -1;">
+                <div class="opp-card-num">Domain 01</div>
+                <div class="opp-card-title">Document &amp; Data Extraction &rarr; Intelligence</div>
+                <div class="opp-card-body">
+                    <p>We take unstructured documents &mdash; engineering specs, vendor statements, loan files, regulatory filings &mdash; and turn them into structured, queryable intelligence that feeds directly into decision-making.</p>
+                    <p style="margin-top:8px;"><strong>Proof point:</strong> For an industrial manufacturer, we built an AI system that extracts and cross-references failure-mode data from thousands of engineering documents, replacing weeks of manual review with minutes of automated analysis.</p>
+                    <p style="margin-top:8px;"><em>FBIN relevance: Product specifications across Moen/Therma-Tru, supplier documentation, quality &amp; compliance records, vendor reconciliation.</em></p>
+                </div>
+            </div>
+            <div class="opp-card primary" style="grid-column: 1 / -1;">
+                <div class="opp-card-num">Domain 02</div>
+                <div class="opp-card-title">Operations &amp; Workflow Automation</div>
+                <div class="opp-card-body">
+                    <p>We automate cross-departmental workflows end-to-end &mdash; connecting existing systems (ERPs, CMS platforms, planning tools) through AI-orchestrated processes that replace manual handoffs and spreadsheet-driven work.</p>
+                    <p style="margin-top:8px;"><strong>Proof point:</strong> For a major media company, we're delivering a live editorial automation platform across two brands &mdash; automating CMS task population, asset discovery across DAM systems, and cross-system workflow orchestration. This is an active delivery, not a proposal.</p>
+                    <p style="margin-top:8px;"><em>FBIN relevance: Multi-brand operations across Moen, Master Lock, Therma-Tru, House of Rohl. AP/AR processes, maintenance workflows, cross-brand reporting.</em></p>
+                </div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-card-num">Domain 03</div>
+                <div class="opp-card-title">Supply Chain &amp; Demand Forecasting</div>
+                <div class="opp-card-body">
+                    <p>AI-powered forecasting that replaces tribal knowledge and spreadsheet models with data-driven prediction &mdash; integrating IoT data, ERP systems, and external market signals.</p>
+                    <p style="margin-top:8px;"><strong>Proof point:</strong> For a global produce company, we're building a supply-and-demand forecasting platform integrating IoT sensor data with D365 demand planning.</p>
+                    <p style="margin-top:8px;"><em>FBIN: Moen demand planning, Master Lock seasonal patterns, Therma-Tru construction cycle forecasting.</em></p>
+                </div>
+            </div>
+            <div class="opp-card">
+                <div class="opp-card-num">Domain 04</div>
+                <div class="opp-card-title">Enterprise AI Enablement</div>
+                <div class="opp-card-body">
+                    <p>For organisations scaling AI across functions &mdash; model selection, architecture, governance, and training so internal teams can build on top of it.</p>
+                    <p style="margin-top:8px;"><strong>Proof point:</strong> For an investment management firm, we're scoping cross-functional AI enablement with the CEO directly. For a life sciences consultancy, we're enabling their teams on Anthropic's stack.</p>
+                    <p style="margin-top:8px;"><em>FBIN: If the goal is to scale AI across brands rather than run isolated pilots.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <blockquote>
+            "We have a variety of use cases coming from across the organization. I can tune that list based on the areas you are getting the best value for your clients."
+            <cite>&mdash; Chris Tambos, April 7</cite>
+        </blockquote>
+    </div>
+</div>
+
+<!-- SESSION PLAYBOOK -->
+<div class="section alt" id="playbook">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Session Playbook</div>
+        <h2 class="section-headline">How to run this session</h2>
+        <p class="section-sub">45 minutes. The value-areas blurb opens it. Chris's use-case list fills the middle. The prioritisation lens keeps it structured. A named next step closes it.</p>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type show">0&ndash;5</span>
+                Welcome &amp; intros
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p>Quick intros. Confirm who's on. <strong>If Sanjeev or John appear, note it immediately</strong> &mdash; the altitude of the whole conversation shifts. Don't dwell on the NDA process or the scheduling delays. Acknowledge the effort briefly and move forward.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type show">5&ndash;10</span>
+                Deliver the value-areas blurb
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p>This is the single most important five minutes. Deliver the four domains from the Value Areas section above. One proof point each. Keep it tight &mdash; no more than 60&ndash;90 seconds per domain. Then hand the floor to Chris: <strong>"Those are the areas where we're seeing the strongest results. Chris, you mentioned you've been collecting use cases from across the organisation &mdash; we'd love to hear what's on your list and where you see the overlap."</strong></p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type ask">10&ndash;25</span>
+                Chris walks through FBIN's use cases &mdash; we listen, probe, react
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p><strong>We don't know what's on Chris's list.</strong> It could be anything from chatbots and document summarisation to supply chain forecasting or agentic automation. The prioritisation lens is your tool for handling this uncertainty.</p>
+                <p>For each use case Chris raises, probe with:</p>
+                <ul>
+                    <li><strong>Business impact:</strong> "What's the cost of doing nothing on this for another 12 months?"</li>
+                    <li><strong>Data readiness:</strong> "Is the underlying data already in a system we could connect to, or would we need to build that layer first?"</li>
+                    <li><strong>Time-to-value:</strong> "Could we show a working prototype in 30 days?"</li>
+                </ul>
+                <p>Don't score use cases formally &mdash; just use these questions to keep the conversation structured and prevent it drifting into the weeds on any single item.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type deep">25&ndash;35</span>
+                Narrow to top 1&ndash;2 use cases
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p>By minute 25, start converging. <strong>"Based on what we've discussed, it feels like [X] and [Y] have the strongest combination of business impact, data readiness, and speed to value. Does that match your instinct?"</strong></p>
+                <p>Let Chris confirm or redirect. This is "good outcome #1" &mdash; agreement on 1&ndash;2 use cases to take forward.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type show">35&ndash;42</span>
+                Agree the next step
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p>Present three shapes. Let Chris choose. Don't prescribe.</p>
+                <p><strong>Option A: Discovery Workshop</strong> &mdash; A deeper 2&ndash;3 hour working session on the top 1&ndash;2 use cases. We'd want the business owners in the room &mdash; the people who live with the problem daily. Goal: map the current process, identify the data landscape, define what "done" looks like.</p>
+                <p><strong>Option B: Technical Deep-Dive</strong> &mdash; A session with FBIN's data/engineering team to assess data readiness, architecture fit, and integration points. More technical, less business-focused.</p>
+                <p><strong>Option C: Scoped Pilot Proposal</strong> &mdash; We go away and come back within one week with a written pilot scope for one use case &mdash; approach, timeline, deliverables, team requirements, and investment.</p>
+                <p style="margin-top: 12px;"><strong>Suggested framing:</strong> "Based on what we've discussed, I think [Option X] makes the most sense as a next step. We could have that scheduled within [timeframe]. Does that work for you, and who else should be in the room?"</p>
+                <p>This is "good outcome #2" &mdash; a clear, named next step with an owner and a tentative date.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-trigger" onclick="toggle(this)">
+                <span class="acc-type ask">42&ndash;45</span>
+                Recap, owners, dates, close
+                <span class="accordion-arrow">&#9654;</span>
+            </button>
+            <div class="accordion-body">
+                <p>Summarise the agreed use cases, the agreed next step, and who owns what. Confirm you'll send a follow-up email same day. Thank Chris for his time and the patience through the NDA process.</p>
+            </div>
+        </div>
+
+        <!-- Prioritisation Lens -->
+        <h3 style="font-size: 18px; font-weight: 700; margin-top: 40px; margin-bottom: 16px;">Prioritisation Lens</h3>
+        <div class="lens-grid">
+            <div class="lens-card">
+                <div class="lens-card-icon">&#9889;</div>
+                <div class="lens-card-title">Business Impact</div>
+                <div class="lens-card-q">"What's the cost of doing nothing for another 12 months?"</div>
+            </div>
+            <div class="lens-card">
+                <div class="lens-card-icon">&#128451;</div>
+                <div class="lens-card-title">Data Readiness</div>
+                <div class="lens-card-q">"Is the data already digital and accessible, or does it need to be created?"</div>
+            </div>
+            <div class="lens-card">
+                <div class="lens-card-icon">&#128640;</div>
+                <div class="lens-card-title">Time-to-Value</div>
+                <div class="lens-card-q">"Can we show a working prototype in 30 days?"</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MASTERBRAND INTEL -->
+<div class="section" id="masterbrand">
+    <div class="content-wrap">
+        <div class="section-eyebrow" style="color: var(--red);">Critical Intelligence</div>
+        <h2 class="section-headline">The MasterBrand situation</h2>
+        <p class="section-sub">Conquer has an active engagement with MasterBrand (FBIN spin-off). The most recent meeting &mdash; three days ago &mdash; surfaced serious concerns. Chris likely has visibility into this.</p>
+
+        <div class="hook-block danger">
+            <span class="hook-label">CISO blocker &mdash; two data exposure incidents</span>
+            Brad (VP Security, MasterBrand) has not approved Conquer AI as a vendor. Two incidents where data (mock/non-production) was exposed externally. He operates a "two strikes" rule. This is a hard blocker on the MasterBrand side. If it comes up today, Luke should be prepared to explain: it was mock data, not production; the delivery model means all builds happen in the client's own environment with no data leaving their infrastructure.
+        </div>
+
+        <div class="hook-block danger">
+            <span class="hook-label">Use-case viability questioned &mdash; Oracle migration</span>
+            MasterBrand is migrating to Oracle, which will handle three-way matching natively. Their internal team is asking whether the AP reconciliation use case is worth pursuing as an interim solution. This directly undermines the business case for the current engagement.
+        </div>
+
+        <div class="hook-block warn">
+            <span class="hook-label">Responsiveness complaints</span>
+            MasterBrand's team reported slow email response times from Conquer (taking days). They feel the engagement requires too much handholding and are questioning why they'd work with Conquer vs. giving the work to their own data scientists. Direct quote from Navi: the team "wasn't sure why work with Conquer AI."
+        </div>
+
+        <div class="hook-block warn">
+            <span class="hook-label">MasterBrand went live with an internal AI use case</span>
+            Their internal team shipped an AI use case this week without external help. This demonstrates internal capability and reduces the perceived need for an outside partner.
+        </div>
+
+        <div class="info-card" style="margin-top: 16px;">
+            <div class="info-card-label green">How to handle it if it comes up</div>
+            <p><strong>Do NOT raise MasterBrand proactively.</strong> If Chris brings it up, acknowledge the challenges directly. Frame the FBIN engagement as a separate, senior-level relationship. The key message: Conquer's value isn't replacing what internal teams can do &mdash; it's the speed, proven architecture patterns across industries, and delivery capacity to tackle multiple use cases simultaneously that internal teams can't ramp up fast enough to match.</p>
+            <p>On the data exposure: "Those were mock data incidents during development. Our delivery model is built-in-your-environment &mdash; no data leaves your infrastructure. We take that seriously and we've tightened our processes since."</p>
+        </div>
+    </div>
+</div>
+
+<!-- WATCH-OUTS -->
+<div class="section alt" id="watchouts">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Watch-Outs</div>
+        <h2 class="section-headline">Where this can go wrong</h2>
+        <p class="section-sub">The relationship is real but fragile. Every gap between touchpoints has been 2&ndash;6 weeks.</p>
+
+        <div class="hook-block danger">
+            <span class="hook-label">Don't leave without a named next step and owner</span>
+            The thread pattern is clear: Chris goes quiet for weeks. If today ends with "we'll circle back," the next gap could be a month. Force a specific next step &mdash; shape, owner, tentative date &mdash; before the call ends.
+        </div>
+
+        <div class="hook-block warn">
+            <span class="hook-label">Don't over-pitch</span>
+            Chris has been patient through a messy NDA process and finally has time booked. He wants a working session, not a deck. No slides. A shared doc or whiteboard is better. Let him talk more than us.
+        </div>
+
+        <div class="hook-block warn">
+            <span class="hook-label">Altitude shift risk</span>
+            If Sanjeev or John join, zoom up to strategic framing immediately &mdash; business outcomes, transformation thesis, competitive advantage across the brand portfolio. Don't stay in use-case mechanics.
+        </div>
+
+        <div class="hook-block info">
+            <span class="hook-label">Chris's list is unknown</span>
+            We have no visibility into what use cases he's collected. Could be anything from classic GenAI pilots (chatbots, doc summarisation) to harder problems (forecasting, supply chain, agentic automation). The prioritisation lens is the tool that handles this uncertainty.
+        </div>
+
+        <div class="hook-block good">
+            <span class="hook-label">"Why not do it ourselves?" &mdash; have an answer ready</span>
+            This question came up directly from MasterBrand's team. For FBIN, the answer is: Conquer brings speed to deployment, architecture patterns proven across multiple industries and verticals, and the delivery capacity to tackle multiple use cases across brands simultaneously &mdash; something an internal team, no matter how capable, takes quarters to ramp up for.
+        </div>
+
+        <div class="hook-block good">
+            <span class="hook-label">The NDA blurb he never got is an opportunity, not a problem</span>
+            Chris asked for the blurb and never received it. That's a miss, but it's also a chance to deliver something sharper verbally &mdash; tailored to what we now know about FBIN, not a generic written blurb.
+        </div>
+    </div>
+</div>
+
+<!-- HISTORY -->
+<div class="section" id="history">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Account History</div>
+        <h2 class="section-headline">How we got here</h2>
+        <p class="section-sub">Three months from first outreach to this session. NDA process was slow. Scheduling fell through once. Chris goes quiet but always re-engages.</p>
+
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot green"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Jan 8&ndash;9</div>
+                <div class="tl-content">
+                    <div class="tl-title">David Carter outreach to CEO</div>
+                    <div class="tl-body">Outreach to Nick Fink (CEO) cascaded down. John Lee responded positively, looped in Sanjeev and Chris. Jean Riddle (EA) coordinated scheduling.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot green"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Feb 3</div>
+                <div class="tl-content">
+                    <div class="tl-title">Intro call &mdash; positive outcome</div>
+                    <div class="tl-body">David, Tom, Jeffery Perry and FBIN team. Good energy. NDA process kicked off same day.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot amber"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Feb 9 &ndash; Mar 19</div>
+                <div class="tl-content">
+                    <div class="tl-title">NDA process &mdash; six weeks, multiple chases</div>
+                    <div class="tl-body">Chris sent FBIN's standard MNDA. James prepared to countersign. Chris went quiet Feb 19 ("will get back shortly"). Four chase emails from James. Multi-week silence.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot amber"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Mar 11&ndash;24</div>
+                <div class="tl-content">
+                    <div class="tl-title">Scheduling &mdash; fell through, rescheduled</div>
+                    <div class="tl-body">Chris re-engaged. Session attempted for w/c Mar 16, fell through (illness on Conquer side). Chris pushed to w/c April 13.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot green"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Apr 1</div>
+                <div class="tl-content">
+                    <div class="tl-title">Session confirmed</div>
+                    <div class="tl-body">Monday 13 April, 10am ET / 3pm UK confirmed.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Apr 7</div>
+                <div class="tl-content">
+                    <div class="tl-title">Chris sends the session framing</div>
+                    <div class="tl-body">"We have a variety of use cases coming from across the organization. I can tune that list based on the areas you are getting the best value for your clients." Asked for a written blurb on Conquer's value areas. Never received it.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot red"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Apr 10</div>
+                <div class="tl-content">
+                    <div class="tl-title">MasterBrand meeting &mdash; negative sentiment</div>
+                    <div class="tl-body">Navi Grewal raised CISO blocker (two data exposure incidents), use-case viability concerns (Oracle migration), and responsiveness complaints. Meeting sentiment: negative. Chris likely has visibility.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+                <div class="tl-date">Apr 12&ndash;13</div>
+                <div class="tl-content">
+                    <div class="tl-title">Handover from David to Bolaji &amp; Luke</div>
+                    <div class="tl-body">David stepped back from day-to-day. James produced the briefing note. Session ownership transferred.</div>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-left"><div class="tl-dot brand"></div></div>
+                <div class="tl-date">Apr 13</div>
+                <div class="tl-content">
+                    <div class="tl-title">Today &mdash; Use-Case Identifier Session</div>
+                    <div class="tl-body">The session. Deliver the value-areas blurb. React to Chris's use-case list. Narrow to 1&ndash;2. Agree a next step with an owner and a date. Send follow-up email same day.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM LINE -->
+<div class="section dark">
+    <div class="content-wrap">
+        <div class="section-eyebrow">Bottom Line</div>
+        <h2 class="section-headline">What winning looks like</h2>
+        <p class="section-sub">Two outcomes or the call was wasted. Don't leave without both.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;">
+            <div class="info-card" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);">
+                <div class="info-card-label" style="color: #6EE7B7;">Good outcome #1</div>
+                <p style="color: rgba(255,255,255,0.8);">Agreement on <strong style="color: #fff;">1&ndash;2 high-value use cases</strong> to take forward. Jointly prioritised using the impact &times; data readiness &times; time-to-value lens.</p>
+            </div>
+            <div class="info-card" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);">
+                <div class="info-card-label" style="color: #6EE7B7;">Good outcome #2</div>
+                <p style="color: rgba(255,255,255,0.8);">A clear, <strong style="color: #fff;">named next step</strong> &mdash; discovery workshop, technical deep-dive, or scoped pilot proposal &mdash; with an owner and a tentative date.</p>
+            </div>
+        </div>
+
+        <div class="info-card" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);">
+            <div class="info-card-label" style="color: var(--amber);">The risk if we don't</div>
+            <p style="color: rgba(255,255,255,0.8);">Chris goes quiet for weeks at a time. The NDA took six weeks. If today ends without a concrete next step, the next gap could be a month &mdash; and the MasterBrand friction could bleed over and cool the FBIN relationship entirely. Convert the momentum now.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Fortune Brands Innovations (FBIN) &middot; Use-Case Identifier Session &middot; Mon 13 April 2026 &nbsp;&middot;&nbsp; <strong>Conquer AI &mdash; Internal &amp; Confidential</strong></p>
+</footer>
+
+<script>
+function toggle(btn) {
+    const body = btn.nextElementSibling;
+    const arrow = btn.querySelector('.accordion-arrow');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    arrow.classList.toggle('open', !isOpen);
+}
+
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+}, { passive: true });
+</script>
+
+</body>
+</html>
